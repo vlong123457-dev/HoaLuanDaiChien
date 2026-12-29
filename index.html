@@ -657,19 +657,69 @@ function drawX(f,t){const g=x2d,b=Math.sin(t*2.5)*1.5,skin='#eebd94',ink='#1c1a2
  line([[6,-80],[12,-81]],'#8a3b3b',2);line([[11,-81],[23,-78]],'#c9a36a',1.8);
  disc(-8,-83,2.5,gold);disc(-8,-79,1.6,gold);
  g.restore()}
-function portraitX(){const main=x2d,c=document.createElement('canvas');c.width=220;c.height=190;
- x2d=c.getContext('2d');x2d.setTransform(1.4,0,0,1.4,-44,-70);drawX({x:110,y:175,dir:1},0);x2d=main;return c.toDataURL()}
-const PAGES=[['Thiên Đình',[0,1]],['Tam Quốc',[2]],['Lam Vực',[4]],['Dị Giới',[5]],['???',[3,'x','?']]];
+// Kế Trường Ca: mới có ngoại hình, chưa có chiêu
+function drawKTC(f,t){const g=x2d,w=Math.sin(t*3)*4,skin='#f6d3b4',hair='#15131c',robe='#eef1fb',edge='#aab3d6',blue='#27347f';
+ g.save();g.translate(f.x,f.y);g.scale(f.dir,1);
+ // tà áo dài quét về sau
+ poly([[-9,-74],[9,-74],[8,-45],[18,-2],[-6,-6],[-44-w,-3],[-24,-24],[-11,-46]],robe);
+ line([[-44-w,-3],[-6,-6],[18,-2]],edge,2);line([[-2,-72],[-4,-45],[-14,-6]],edge,1.5);
+ line([[-11,-48],[9,-48]],blue,8);line([[-8,-46],[-18-w,-18]],blue,3);
+ poly([[-7,-77],[0,-70],[7,-77],[5,-80],[-5,-80]],blue);
+ // đầu ngoái lại, tóc xõa bay sau lưng
+ disc(1,-90,11,skin);disc(-4,-96,10,hair);disc(1,-99,8,hair);disc(-5,-109,6,hair);line([[-11,-106],[2,-110]],'#cfd8ff',2);
+ poly([[-10,-101],[-24,-86],[-40-w,-66],[-58-w,-58],[-34,-56],[-14,-50],[-7,-72],[-4,-94]],hair);
+ line([[6,-100],[12,-86],[10,-74]],hair,2);
+ disc(6,-90,1.8,'#3b2d55');line([[3,-95],[10,-94]],hair,1.5);line([[6,-83],[9,-83]],'#b8606a',1.5);
+ // tay cầm kiếm chúc chéo xuống trước
+ line([[5,-70],[9,-55],[19,-49]],robe,10);
+ poly([[5,-62],[15,-50],[2,-27],[-1,-48]],robe);line([[15,-50],[2,-27],[-1,-48]],edge,1.5);
+ line([[20,-49],[13,-58]],'#3a3f55',5);disc(12,-60,3,'#8d97b8');line([[18,-43],[27,-52]],'#8d97b8',4);
+ line([[23,-46],[56,-3]],'#8fa3c8',5);line([[24,-46],[57,-2]],'#ffffff',2);
+ disc(20,-49,4.5,skin);
+ g.restore()}
+// Triệu Vân: mới có ngoại hình, chưa có chiêu
+function drawTV(f,t){const g=x2d,w=Math.sin(t*4)*4,skin='#f2c29a',ink='#1c1a22',armor='#c3d2de',teal='#6f9fb8',edge='#53687f',white='#f7f7f4',lining='#2a2a33';
+ g.save();g.translate(f.x,f.y);g.scale(f.dir,1);
+ // thương vác chéo sau lưng, tua trắng
+ line([[44,-24],[-38,-106]],edge,4);
+ poly([[-36,-108],[-42,-110],[-53,-121],[-40,-112]],edge);poly([[-38,-108],[-51,-119],[-40,-104]],'#eef4fc');
+ poly([[-35,-103],[-48-w,-90],[-58-w,-76],[-38,-86],[-29,-97]],white);line([[-35,-103],[-52-w,-80]],armor,1.5);
+ // áo choàng trắng lót đen
+ poly([[-8,-76],[-24,-62],[-48-w,-12],[-22,-18],[-8,-32]],lining);
+ poly([[-7,-77],[-22,-67],[-40-w,-20],[-48-w,-12],[-28,-34],[-12,-52]],white);
+ // chân
+ line([[-6,-34],[-12,-6]],white,11);line([[6,-34],[12,-6]],white,11);
+ line([[-12,-17],[-12,-4],[-6,-2]],teal,9);line([[11,-17],[12,-4],[20,-2]],teal,9);
+ // giáp bạc xanh
+ poly([[-13,-74],[13,-74],[10,-44],[-10,-44]],armor);poly([[-7,-68],[7,-68],[6,-47],[-6,-47]],teal);
+ poly([[-12,-43],[12,-43],[18,-22],[4,-25],[0,-18],[-4,-25],[-18,-22]],armor);
+ for(const y of[-36,-29])line([[-13,y],[13,y]],edge,1);line([[0,-42],[0,-20]],edge,1.5);
+ line([[-11,-45],[11,-45]],edge,5);disc(0,-45,3.5,'#d9a93a');
+ line([[-10,-69],[-17,-56],[-8,-47]],armor,8);line([[9,-69],[17,-56],[18,-50]],armor,8);disc(18,-50,4.5,skin);
+ disc(-12,-71,7.5,edge);disc(-12,-71,6,armor);disc(12,-71,7.5,edge);disc(12,-71,6,armor);
+ line([[-9,-75],[1,-70],[10,-75]],white,5);disc(1,-70,4,white);line([[1,-69],[-3-w/2,-57]],white,3);
+ // đầu và mũ trụ trắng, chùm lông
+ disc(1,-87,12,skin);
+ poly([[-12,-92],[-8,-103],[2,-107],[12,-101],[14,-94],[2,-96],[-4,-89],[-4,-77],[-13,-80]],white);
+ line([[-11,-92],[2,-98],[14,-94]],edge,2);line([[2,-106],[2,-114]],edge,3);
+ poly([[2,-114],[-6,-121],[-16,-117],[-24-w,-103],[-20-w,-88],[-14,-104],[-4,-109]],white);line([[2,-114],[-8,-117],[-18-w/2,-105]],armor,1.5);
+ disc(7,-88,1.8,ink);line([[4,-92],[11,-91]],ink,2);line([[7,-80],[11,-80]],'#8a3b3b',1.5);
+ g.restore()}
+const SOON={v:['Triệu Vân',drawTV],x:['Lãng Tử',drawX],k:['Kế Trường Ca',drawKTC]};
+function portraitSoon(k){const main=x2d,c=document.createElement('canvas');c.width=220;c.height=190;
+ x2d=c.getContext('2d');x2d.setTransform(1.4,0,0,1.4,-44,-70);SOON[k][1]({x:110,y:175,dir:1},0);x2d=main;return c.toDataURL()}
+const PAGES=[['Thiên Đình',[0,1]],['Tam Quốc',[2,'v']],['Lam Vực',[4]],['Dị Giới',[5]],['Tu Tiên Giới',['k']],['???',[3,'x','?']]];
 let page=0;
 function show(n){const v=$('view');if(!v)return;
- v.innerHTML=n==='x'?`<img src="${portraitX()}" alt=""><span>Lãng Tử (sắp ra mắt)</span>`:n===null?'<div class="empty">⚔</div><span>Chỉ vào một vị tướng</span>':n==='?'?'<div class="empty">?</div><span>Ngẫu nhiên</span>':`<img src="${portrait(n)}" alt=""><span>${C[n].name}</span>`}
+ v.innerHTML=SOON[n]?`<img src="${portraitSoon(n)}" alt=""><span>${SOON[n][0]} (sắp ra mắt)</span>`:n===null?'<div class="empty">⚔</div><span>Chỉ vào một vị tướng</span>':n==='?'?'<div class="empty">?</div><span>Ngẫu nhiên</span>':`<img src="${portrait(n)}" alt=""><span>${C[n].name}</span>`}
 function choose(c,i,n){ids[i]=n==='?'?Math.random()*C.length|0:n;pick(c,i+1)}
 function turn(c,i,d){page=Math.max(0,Math.min(PAGES.length-1,page+d));pick(c,i)}
 function pick(c,i){cpu=c;
  const label=k=>auto?'Máy '+(k+1):k?(training?'Bia tập':c?'Máy':'Người 2'):'Người 1';
  const side=k=>`<div class="side p${k+1}${i===k?' now':''}"><b>${k+1} · ${label(k)}</b>${i>k?`<img src="${portrait(ids[k],k)}" alt=""><span>${C[ids[k]].name}</span>`:`<div class="empty">?</div><span>${i===k?'Đang chọn':'Chờ chọn'}</span>`}</div>`;
  const tile=n=>{if(n===undefined)return '<div class="tile"></div>';
-  if(n==='x')return `<button class="tile" aria-label="Lãng Tử (sắp ra mắt)" onmouseenter="show('x')" onmouseleave="show(null)" onfocus="show('x')" onclick="show('x')"><img src="${portraitX()}" alt=""></button>`;const q=n==='?'?"'?'":n,name=n==='?'?'Ngẫu nhiên':C[n].name;
+  if(SOON[n])return `<button class="tile" aria-label="${SOON[n][0]} (sắp ra mắt)" onmouseenter="show('${n}')" onmouseleave="show(null)" onfocus="show('${n}')" onclick="show('${n}')"><img src="${portraitSoon(n)}" alt=""></button>`;
+  const q=n==='?'?"'?'":n,name=n==='?'?'Ngẫu nhiên':C[n].name;
   return `<button class="tile" aria-label="${name}" onmouseenter="show(${q})" onmouseleave="show(null)" onfocus="show(${q})" ${i<2?`onclick="choose(${c},${i},${q})"`:''}>${n==='?'?'?':`<img src="${portrait(n)}" alt="">`}</button>`};
  const[title,list]=PAGES[page];
  menu(`<div class="pick"><div class="stage">${side(0)}<div class="mid"><h2>${i<2?'Chọn tướng cho '+label(i).toLowerCase():'Sẵn sàng chiến đấu'}</h2><div id="view"></div></div>${side(1)}</div>
