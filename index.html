@@ -2472,14 +2472,17 @@ function leave(){NET.on=false;const p=peer;peer=conn=null;mine=theirs=null;if(p)
 const _mode=modeMenu;
 modeMenu=function(){leave();_mode();$('menu').insertAdjacentHTML('beforeend','<br><button class="hero" id="online"><b>Online 2 máy</b></button>');$('online').onclick=lobby};
 function lobby(){menu('<h2>Đấu online</h2><p>Chơi được trên điện thoại và laptop.<br>Trên laptop cả hai máy đều dùng phím A D W để di chuyển, J đánh, U I O tung chiêu.</p><button class="hero" id="mkr"><b>Tạo phòng</b></button><br><input id="code" inputmode="numeric" maxlength="6" placeholder="Mã phòng" style="font-size:22px;width:9em;text-align:center"> <button id="join"><b>Vào phòng</b></button><br><button onclick="modeMenu()">Quay lại</button>');
- $('mkr').onclick=()=>TM.ask(()=>open(true));$('join').onclick=()=>{code=$('code').value.trim();if(code.length===6)open(false)}}
+ $('mkr').onclick=()=>TM.ask(()=>open(true));$('join').onclick=()=>{code=$('code').value.trim();if(code.length===6)open(false)};$('code').onkeydown=e=>{if(e.key==='Enter')$('join').click()}}
 const say=t=>menu('<h2>'+t+'</h2>'+back);
+const HELP='Không kết nối được.<br><small>Nếu đang mở bằng link claude.ai: hãy tải file index.html về rồi mở bằng Chrome hoặc Edge.<br>Nếu vẫn lỗi: tắt VPN hoặc đổi mạng (thử phát 4G từ điện thoại).</small>';
 function open(host){
  if(!window.Peer)return say('Không tải được thư viện mạng. Kiểm tra internet rồi tải lại trang.');
  leave();NET.host=host;say('Đang kết nối…');
  if(host)code=String(100000+Math.random()*900000|0);
  const p=peer=host?new Peer(PRE+code):new Peer();
- p.on('error',e=>{if(peer!==p)return;leave();say(e.type==='peer-unavailable'?'Không tìm thấy phòng này':'Lỗi kết nối: '+e.type)});
+ p.on('error',e=>{if(peer!==p)return;leave();say(e.type==='peer-unavailable'?'Không tìm thấy phòng này':HELP+'<br><small>Mã lỗi: '+e.type+'</small>')});
+ // quá 20 giây chưa nối được thì báo, không để chờ mãi
+ setTimeout(()=>{if(peer===p&&!NET.on&&!(host&&p.open)){leave();say(HELP)}},20000);
  p.on('open',()=>{if(host)say('Mã phòng: '+code+'<br>Đang chờ bạn vào…');else wire(p.connect(PRE+code,{reliable:true}))});
  if(host)p.on('connection',c=>{if(conn)c.close();else wire(c)});
 }
