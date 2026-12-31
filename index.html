@@ -140,7 +140,7 @@ body:not(.touch) #game:not([hidden]) #c{display:block;width:100%;height:100%;obj
 <li>Độ khó càng cao, máy leo càng nhanh và ít nhảy hụt</li>
 </ul>
 <h3>Bảng thông tin độ khó</h3><ul>
-<li>Hiện ở màn chọn tướng khi đấu với máy và trong Cài đặt, đổi được độ khó ngay tại đó</li>
+<li>Nằm trong Cài đặt, đổi được độ khó ngay tại đó</li>
 </ul>
 <h3>Chọn tướng Online</h3><ul>
 <li>Khung tướng to bằng nhau, tên canh giữa</li>
@@ -2495,7 +2495,7 @@ function pick(c,i){cpu=c;
   const q=n==='?'?"'?'":n,name=n==='?'?'Ngẫu nhiên':C[n].name;
   return `<button class="tile" aria-label="${name}" onmouseenter="show(${q})" onmouseleave="show(null)" onfocus="show(${q})" ${i<2?`onclick="choose(${c},${i},${q})"`:''}>${n==='?'?'?':`<img src="${portrait(n)}" alt="">`}</button>`};
  const[title,list]=PAGES[page];
- menu(`${(c||auto)&&!training?lvBox(`pick(${c},${i})`):''}<div class="pick"><div class="stage">${side(0)}<div class="mid"><h2>${i<2?'Chọn tướng cho '+label(i).toLowerCase():'Sẵn sàng chiến đấu'}</h2><div id="view"></div></div>${side(1)}</div>
+ menu(`<div class="pick"><div class="stage">${side(0)}<div class="mid"><h2>${i<2?'Chọn tướng cho '+label(i).toLowerCase():'Sẵn sàng chiến đấu'}</h2><div id="view"></div></div>${side(1)}</div>
  <div class="nav"><button aria-label="Trang trước" onclick="turn(${c},${i},-1)" ${page?'':'disabled'}>◀</button><b>${title}</b><button aria-label="Trang sau" onclick="turn(${c},${i},1)" ${page<PAGES.length-1?'':'disabled'}>▶</button></div>
  <div class="grid">${Array.from({length:30},(_,k)=>tile(list[k])).join('')}</div></div>
  ${i==2?`<button onclick="mapMenu(${c})"><b>Chọn map</b></button>`:''}<button onclick="${i?`pick(${c},${i-1})`:'modeMenu()'}">Quay lại</button>`);
